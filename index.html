@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zinzana-Store | PS4 7.00 - 13.52 FW GoldHEN</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Orbitron:wght@700;900&family=Rajdhani:wght@600;700&family=Share+Tech+Mono&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    font-family: 'Rajdhani', sans-serif;
+    background-color: #08090d;
+    background-image:
+        linear-gradient(rgba(8, 9, 13, 0.72), rgba(8, 9, 13, 0.80)),
+        url('bg.jpg');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: #fff;
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    padding: 24px 16px;
+}
+
+/* RTL Typography Overrides */
+html[dir="rtl"] body {
+    font-family: 'Tajawal', sans-serif;
+}
+
+html[dir="rtl"] .orbitron {
+    font-family: 'Cairo', sans-serif;
+    font-weight: 800;
+}
+
+.orbitron { font-family: 'Orbitron', sans-serif; }
+.fw-font { font-family: 'Share Tech Mono', monospace; }
+
+.scanlines {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 50;
+    opacity: .35;
+    background: linear-gradient(
+        rgba(18,16,16,0) 50%,
+        rgba(0,0,0,.25) 50%
+    );
+    background-size: 100% 4px;
+}
+
+.glass-panel {
+    background: rgba(13, 17, 23, 0.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,.12);
+    box-shadow: 0 25px 70px rgba(0,0,0,.55);
+    position: relative;
+    z-index: 20;
+}
+
+header {
+    width: 100%;
+    max-width: 1024px;
+    text-align: center;
+}
+
+.lang-container {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 12px;
+}
+
+.lang-btn {
+    background: rgba(13,17,23,.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(234,179,8,.45);
+    color: #facc15;
+    padding: 8px 16px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+}
+
+.lang-btn:hover {
+    background: rgba(234,179,8,.2);
+}
+
+.lang-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.header-panel {
+    padding: 18px 20px;
+    border-radius: 18px;
+    border-top: 2px solid rgba(234,179,8,.65);
+}
+
+#siteTitle {
+    margin: 0;
+    font-size: clamp(20px, 3.4vw, 34px);
+    font-weight: 900;
+    letter-spacing: .05em;
+    color: #facc15;
+    background: linear-gradient(90deg, #facc15, #fef3c7, #eab308);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 22px rgba(234,179,8,.2);
+}
+
+.contact-bar {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.contact-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: rgba(234, 179, 8, 0.14);
+    border: 1px solid rgba(234, 179, 8, 0.45);
+    color: #fef08a;
+    text-decoration: none;
+}
+
+.contact-pill.whatsapp {
+    background: rgba(34, 197, 94, 0.14);
+    border-color: rgba(34, 197, 94, 0.5);
+    color: #86efac;
+}
+
+.gold-line {
+    height: 4px;
+    width: 140px;
+    margin: 12px auto 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, #eab308, transparent);
+}
+
+main {
+    width: 100%;
+    max-width: 720px;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 18px 0;
+}
+
+.status-panel {
+    width: 100%;
+    border-radius: 22px;
+    padding: 38px 28px;
+    text-align: center;
+    border-top: 2px solid rgba(234,179,8,.45);
+}
+
+.badge {
+    display: inline-block;
+    padding: 7px 15px;
+    border-radius: 999px;
+    color: #facc15;
+    background: rgba(113,63,18,.38);
+    border: 1px solid rgba(234,179,8,.4);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+#msgs {
+    margin: 0;
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(18px, 3.2vw, 28px);
+    line-height: 1.4;
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 0 2px 14px rgba(0,0,0,.6);
+}
+
+.fw-info {
+    margin-top: 20px;
+    color: #d1d5db;
+    font-size: 15px;
+    letter-spacing: .06em;
+}
+
+.fw-value {
+    color: #fde047;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.loading {
+    width: min(90%, 460px);
+    height: 5px;
+    margin: 26px auto 0;
+    overflow: hidden;
+    border-radius: 99px;
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(234,179,8,.2);
+}
+
+.loading::after {
+    content: "";
+    display: block;
+    width: 35%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #854d0e, #eab308, #fef08a);
+    box-shadow: 0 0 18px rgba(234,179,8,.7);
+    animation: loading 1.5s ease-in-out infinite;
+}
+
+@keyframes loading {
+    0% { transform: translateX(-130%); }
+    100% { transform: translateX(400%); }
+}
+
+footer {
+    width: 100%;
+    max-width: 1024px;
+    text-align: center;
+}
+
+.footer-panel {
+    border-radius: 14px;
+    padding: 12px 16px;
+    color: #d1d5db;
+    font-size: 15px;
+}
+
+.gold {
+    color: #facc15;
+    font-weight: 800;
+    margin: 0 5px;
+}
+
+@media (max-width: 600px) {
+    body { padding: 14px 10px; }
+    .status-panel { padding: 30px 16px; }
+    .contact-bar { font-size: 14px; gap: 8px; }
+}
+</style>
+</head>
+
+<body>
+    <div class="scanlines"></div>
+
+    <header>
+        <div class="lang-container">
+            <button class="lang-btn" onclick="toggleLanguage()">
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M352 256c0 22.2-1.2 43.6-3.3 64H163.3c-2.2-20.4-3.3-41.8-3.3-64s1.2-43.6 3.3-64H348.7c2.2 20.4 3.3 41.8 3.3 64zm28.8-64H503.9c5.3 20.5 8.1 41.9 8.1 64s-2.8 43.5-8.1 64H380.8c2.1-20.6 3.2-42 3.2-64s-1.1-43.4-3.2-64zm112.6-32H376.7c-10-63.9-29.8-117.4-55.3-151.6c78.3 20.7 142 77.5 171.9 151.6zm-149.1 0H167.7c6.1-36.4 15.5-68.6 27-94.7c10.5-23.6 22.2-40.7 33.5-51.5C239.4 3.2 248.7 0 256 0s16.6 3.2 27.8 13.8c11.3 10.8 23 27.9 33.5 51.5c11.6 26 20.9 58.2 27 94.7zm-209 0H18.6C48.6 85.9 112.2 29.1 190.6 8.4C165.1 42.6 145.3 96.1 135.3 160zM8.1 192H131.2c-2.1 20.6-3.2 42-3.2 64s1.1 43.4 3.2 64H8.1C2.8 299.5 0 278.1 0 256s2.8-43.5 8.1-64zM194.7 446.6c-11.6-26-20.9-58.2-27-94.6H344.3c-6.1 36.4-15.5 68.6-27 94.6c-10.5 23.6-22.2 40.7-33.5 51.5C272.6 508.8 263.3 512 256 512s-16.6-3.2-27.8-13.8c-11.3-10.8-23-27.9-33.5-51.5zM135.3 352c10 63.9 29.8 117.4 55.3 151.6C112.2 482.9 48.6 426.1 18.6 352H135.3zm358.1 0c-30 74.1-93.6 130.9-171.9 151.6c25.5-34.2 45.2-87.7 55.3-151.6H493.4z"></path></svg>
+                <span id="langBtnText">English</span>
+            </button>
+        </div>
+        <div class="glass-panel header-panel">
+            <h1 id="siteTitle" class="orbitron">مستضيف تهكير PS4 بواسطة Zinzana-Store</h1>
+            <div class="contact-bar">
+                <a href="tel:01222496022" class="contact-pill">
+                    <span id="callLabel">للاتصال:</span>
+                    <span dir="ltr">01222496022</span>
+                </a>
+                <a href="https://wa.me/201112687574" target="_blank" rel="noopener noreferrer" class="contact-pill whatsapp">
+                    <span id="waLabel">واتس اب:</span>
+                    <span dir="ltr">01112687574</span>
+                </a>
+            </div>
+            <div class="gold-line"></div>
+        </div>
+    </header>
+
+    <main>
+        <section class="glass-panel status-panel">
+            <div id="badgeText" class="badge">تفعيل GoldHEN التلقائي</div>
+
+            <h1 id="msgs" class="orbitron" data-state="notPS4">مخصص فقط لجهاز PS4 بالتحديثات 5.05 ومن 7.00 إلى 13.52</h1>
+
+            <div class="fw-info">
+                <span id="fwLabel">النظام المكتشف:</span>
+                <span id="fwDisplay" class="fw-value">Unknown</span>
+            </div>
+
+            <div class="loading"></div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="glass-panel footer-panel">
+            <span id="footerPowered">بواسطة</span>
+            <span class="gold orbitron">Zinzana-Store</span>
+            <span id="footerThanks">| للاتصال: 01222496022 - واتس اب: 01112687574</span>
+        </div>
+    </footer>
+
+    <script>
+        const i18n = {
+            en: {
+                siteTitle: "PS4 Exploit Host by Zinzana-Store",
+                badgeText: "GoldHEN Auto Exploit",
+                loadingMsg: "Loading GoldHEN v2.4b18.12... Please Wait",
+                notFoundMsg: "Content not Found! - Clear Browser Data and Re-Install Cache ...",
+                notPS4Msg: "Only for PS4 with Firmware 5.05 and 7.00 to 13.52",
+                unsupportedMsg: "Unsupported Firmware: ",
+                fwLabel: "Detected Firmware:",
+                callLabel: "Call:",
+                waLabel: "WhatsApp:",
+                footerPowered: "Powered by",
+                footerThanks: "| Call: 01222496022 - WhatsApp: 01112687574",
+                langToggleBtn: "العربية"
+            },
+            ar: {
+                siteTitle: "مستضيف تهكير PS4 بواسطة Zinzana-Store",
+                badgeText: "تفعيل GoldHEN التلقائي",
+                loadingMsg: "جاري تحميل GoldHEN v2.4b18.12... يرجى الانتظار",
+                notFoundMsg: "المحتوى غير موجود! - يرجى مسح بيانات المتصفح وإعادة تثبيت التخزين المؤقت...",
+                notPS4Msg: "مخصص فقط لجهاز PS4 بالتحديثات 5.05 ومن 7.00 إلى 13.52",
+                unsupportedMsg: "نظام غير مدعوم: ",
+                fwLabel: "النظام المكتشف:",
+                callLabel: "للاتصال:",
+                waLabel: "واتس اب:",
+                footerPowered: "بواسطة",
+                footerThanks: "| للاتصال: 01222496022 - واتس اب: 01112687574",
+                langToggleBtn: "English"
+            }
+        };
+
+        const arabicCountries = ['SA','AE','EG','IQ','KW','QA','BH','OM','JO','LB','SY','PS','YE','DZ','MA','TN','LY','SD','MR','SO','DJ','KM'];
+        let currentLang = localStorage.getItem('site_lang');
+        var msgs = document.getElementById("msgs");
+
+        function applyLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('site_lang', lang);
+            document.documentElement.setAttribute('lang', lang);
+            document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+
+            document.getElementById('siteTitle').innerText = i18n[lang].siteTitle;
+            document.getElementById('badgeText').innerText = i18n[lang].badgeText;
+            document.getElementById('fwLabel').innerText = i18n[lang].fwLabel;
+            document.getElementById('callLabel').innerText = i18n[lang].callLabel;
+            document.getElementById('waLabel').innerText = i18n[lang].waLabel;
+            document.getElementById('footerPowered').innerText = i18n[lang].footerPowered;
+            document.getElementById('footerThanks').innerText = i18n[lang].footerThanks;
+            document.getElementById('langBtnText').innerText = i18n[lang].langToggleBtn;
+
+            if (msgs.dataset.state === "notPS4") {
+                msgs.innerHTML = i18n[lang].notPS4Msg;
+            } else if (msgs.dataset.state === "error") {
+                msgs.innerHTML = i18n[lang].notFoundMsg;
+            } else if (msgs.dataset.state === "unsupported") {
+                msgs.innerHTML = i18n[lang].unsupportedMsg + '<span style="color: red;">' + fwVersion + '</span>';
+            } else if (!msgs.dataset.custom) {
+                msgs.innerHTML = i18n[lang].loadingMsg;
+            }
+        }
+
+        function toggleLanguage() {
+            applyLanguage(currentLang === 'en' ? 'ar' : 'en');
+        }
+
+        async function detectLanguage() {
+            if (currentLang) {
+                applyLanguage(currentLang);
+                return;
+            }
+            const userLangs = navigator.languages || [navigator.language || navigator.userLanguage];
+            if (userLangs.some(l => l && l.toLowerCase().startsWith('ar'))) {
+                applyLanguage('ar');
+                return;
+            }
+            try {
+                const res = await fetch('https://ipapi.co/json/', { timeout: 3000 });
+                const data = await res.json();
+                if (data && arabicCountries.includes(data.country_code)) {
+                    applyLanguage('ar');
+                    return;
+                }
+            } catch (e) {}
+
+            try {
+                const res2 = await fetch('https://ipwho.is/', { timeout: 3000 });
+                const data2 = await res2.json();
+                if (data2 && data2.success && arabicCountries.includes(data2.country_code)) {
+                    applyLanguage('ar');
+                    return;
+                }
+            } catch (e) {}
+
+            applyLanguage('en');
+        }
+
+        /* Exploit Logic */
+        var uaFull = navigator.userAgent;
+        var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
+        var isPS4 = match !== null;
+        var fwVersion = isPS4 ? match[1] : "Unknown";
+        var fwNum = parseFloat(fwVersion);
+
+        var fwDisplay = document.getElementById("fwDisplay");
+        if (fwDisplay) {
+            fwDisplay.textContent = fwVersion;
+        }
+
+        function onScriptError() {
+            msgs.dataset.state = "error";
+            msgs.innerHTML = i18n[currentLang || 'en'].notFoundMsg;
+        }
+
+        detectLanguage().then(() => {
+            if (!isPS4) {
+                msgs.dataset.state = "notPS4";
+                msgs.innerHTML = i18n[currentLang].notPS4Msg;
+            } else {
+                if (window.applicationCache.status == '0') {
+                    if (fwNum == 5.05 || fwNum == 5.07) {
+                        window.location.replace("cache505.html");
+                    } else if (fwNum >= 7.00 && fwNum <= 8.52) {
+                        window.location.replace("cache700.html");
+                    } else if (fwNum >= 9.00 && fwNum <= 9.60) {
+                        window.location.replace("cache900.html");
+                    } else if (fwNum >= 10.00 && fwNum <= 11.02) {
+                        window.location.replace("cachecss.html");
+                    } else if (fwNum >= 11.50 && fwNum <= 13.52) {
+                        window.location.replace("cacheslopkit.html");
+                    } else {
+                        msgs.dataset.state = "unsupported";
+                        msgs.innerHTML = i18n[currentLang].unsupportedMsg + '<span style="color: red;">' + fwVersion + '</span>';
+                    }
+                } else {
+                    if (fwNum == 5.05 || fwNum == 5.07) {
+                        var script = document.createElement('script');
+                        script.src = "505/exploit.js";
+                        script.onerror = onScriptError;
+                        document.head.appendChild(script);
+                    }
+                    else if (fwNum >= 7.00 && fwNum <= 8.52) {
+                        var script = document.createElement('script');
+                        script.type = 'module';
+                        script.src = "700/alert.js";
+                        script.onerror = onScriptError;
+                        document.head.appendChild(script);
+                    }
+                    else if (fwNum >= 9.00 && fwNum <= 9.60) {
+                        var script = document.createElement('script');
+                        script.type = 'module';
+                        script.src = "900/alert.js";
+                        script.onerror = onScriptError;
+                        document.head.appendChild(script);
+                    }
+                    else if (fwNum >= 10.00 && fwNum <= 11.02) {
+                        var script = document.createElement('script');
+                        script.src = "css/main.js";
+                        script.onerror = onScriptError;
+                        script.onload = function () {
+                            setTimeout(function () {
+                                doJb();
+                            }, 500);
+                        };
+                        document.head.appendChild(script);
+                    }
+                    else if (fwNum >= 11.50 && fwNum <= 12.02) {
+                        var script = document.createElement('script');
+                        script.type = 'module';
+                        script.src = "slopkit/chain_lapse.js";
+                        script.onerror = onScriptError;
+                        document.head.appendChild(script);
+                    }
+                    else if (fwNum >= 12.50 && fwNum <= 13.00) {
+                        var script = document.createElement('script');
+                        script.type = 'module';
+                        script.src = "slopkit/chain_poops.js";
+                        script.onerror = onScriptError;
+                        document.head.appendChild(script);
+                    }
+                    else if (fwNum >= 13.02 && fwNum <= 13.52) {
+                        var script = document.createElement('script');
+                        script.type = 'module';
+                        script.src = "slopkit/jb.js?v=10";
+                        script.onerror = onScriptError;
+                        document.head.appendChild(script);
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
